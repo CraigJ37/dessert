@@ -1,0 +1,574 @@
+body {
+    background-color: #ffdbfe;
+    padding: 0;
+    margin: 0;
+}
+
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(215, 164, 255, 0.7), rgba(238, 169, 255, 0.5));
+    height: 150px;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+ }
+
+ header h2 {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 40px;
+    color: #ffffff;
+    text-shadow: 0 2px 2px black;
+ }
+
+ .header-buttons {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 0px;
+    width: 100%;
+ }
+
+ #reset-button {
+    position: relative;
+    width: 100%;
+    margin-bottom: 8px;
+    border: 1px solid #ffffff;
+    height: 100%;
+    box-sizing: border-box;
+    cursor: pointer;
+    background: rgba(198, 139, 237, 0.7);
+    color: #ffffff;
+    font-size: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: all 0.3s ease;
+    text-shadow: 0 1px 1px black;
+ }
+
+ #reset-button:hover, #main-button:hover {
+    background: rgba(162, 97, 205, 0.7);
+    transform: translateY(-5px);
+ }
+
+ .main-buttons {
+    display: flex; /*Главное меню*/
+    flex-direction: row;
+    justify-content: center;
+    gap: 30%;
+    margin-top: 70px;
+ }
+
+ .main-buttons.deactive {
+   opacity: 0;     /*Деативация главного меню*/
+   visibility: hidden;
+   display: none;
+ }
+
+ .grams-button, .forms-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid purple;
+    border-radius: 20px;
+    width: 400px;
+    height: 600px;
+    color: #2c0535;
+    transform: translateY(0px);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-shadow: 0 0.5px 0.5px rgb(252, 252, 252);
+ }
+
+ .grams-button:hover, .forms-button:hover {
+    background: #ffffff;
+    transform: translateY(-5px);
+ }
+
+ #spoon {
+    height: 250px;
+    width: 65%;
+    margin-top: 100px;
+    transform: rotate(-25deg);
+ }
+
+ #form, #powder, #liquid {
+    height: 250px;
+    width: 65%;
+    margin-top: 100px;
+
+ }
+
+ #spoon-button, #form-button, #powder-ingredient, #liquid-ingredient {
+    display: flex;
+    position: absolute;
+    width: 100%; 
+    height: 600px;
+    opacity: 0;
+    cursor: pointer;
+ }
+
+
+
+
+
+
+
+
+ .choose-ingredients {
+    display: flex;   /*Активация по кнопке расчёта граммов без весов*/
+    flex-direction: row;
+    justify-content: center;
+    gap: 30%;
+    margin-top: 70px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.5s ease;
+ }
+
+ .choose-ingredients.activated {
+   transform: translateY(0px);
+   opacity: 1;
+   visibility: visible;
+ }
+
+ .choose-ingredients.deactive {
+   display: none;
+ }
+
+ .powder-ingredients, .liquid-ingredients {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid rgb(72, 72, 167);
+    border-radius: 20px;
+    width: 400px;
+    height: 600px;
+    color: rgb(72, 72, 167);
+    transform: translateY(0px);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-shadow: 0 0.5px 0.5px rgb(252, 252, 252);
+ }
+
+ .powder-ingredients:hover, .liquid-ingredients:hover {
+    background-color: rgb(72, 72, 167);
+    transform: translateY(-5px);
+    color: #ffffff;
+ }
+
+
+
+ .ingredients-grid {
+   display: grid;
+   justify-items: center;
+ }
+
+ .powder-windows, .liquid-ingredients-list {
+   grid-area: 1 / 1;
+   display: flex;   /*Окно расчёта сыпучих элементов, анимация по включению кнопки "Powder grams*/
+   flex-direction: row;
+   gap: 5%;
+   text-align: center;
+   align-items: center;
+   justify-content: center;
+   visibility: hidden;
+   opacity: 0;
+   transform: translateY(-10px);
+   transition: transform 0.5s ease;
+ }
+
+ .powder-windows.activated, .liquid-ingredients-list.activated {
+   transform: translateY(0px);
+   opacity: 1;
+   visibility: visible;
+ }
+
+ .flour-error, .sugar-error, .jelatin-error, .water-error, .honey-error, .soy-error {
+   display: flex;
+   position: absolute;
+   background: rgba(255, 124, 163, 0.7);
+   color: white;
+   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   text-align: center;
+   opacity: 0;
+   visibility: hidden;
+   transform: translateY(0px);
+   transition: opacity 0.3s ease, visibility 0.3s, transform 0.3s ease;
+ }
+
+ .flour-error.active, .sugar-error.active, .jelatin-error.active, .water-error.active, .honey-error.active, .soy-error.active {
+   opacity: 1;
+   visibility: visible;
+   transform: translateY(100px);
+ }
+
+ .flour-window, .sugar-window, .jelatin-window {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   width: 300px;
+   height: auto;
+   border: 1px solid pink;
+   border-radius: 20px;
+   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   margin-top: 50px; 
+ }
+
+ .water-window, .honey-window, .soy-window {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   width: 300px;
+   height: auto;
+   border: 1px solid rgb(72, 72, 167);
+   border-radius: 20px;
+   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   margin-top: 50px;
+ }
+
+ #flour-img, #sugar-img, #jelatin-img, #milk-img, #honey-img, #soy-img {
+   height: 120px;
+   width: 40%;
+   margin-top: 20px;
+ }
+
+  .flour-window p, .sugar-window p, .jelatin-window p, .water-window p, .honey-window p, .soy-window p {
+   margin: 15px;
+   font-size: small;
+  }
+
+  .flour-grams, .sugar-grams, .jelatin-grams, .water-ml, .honey-grams, .soy-grams {
+   margin: 30px;
+   display: flex;
+   flex-direction: column;
+   gap: 5px;
+  }
+
+  #flour-input, #sugar-input, #jelatin-input {
+   border: 1px solid pink;
+   border-radius: 10px;
+   padding-left: 5px;
+   height: 25px;
+  }
+
+  #water-input, #honey-input, #soy-input {
+   border: 1px solid rgb(72, 72, 167);
+   border-radius: 10px;
+   padding-left: 5px;
+   height: 25px;
+  }
+
+  #flour-button, #sugar-button, #jelatin-button {
+   margin-top: 5px;
+   border-radius: 10px;
+   background-color: #ba65cd;
+   border: none;
+   color: white;
+   height: 25px;
+   box-shadow: 1px 2px 2px 0 black;
+   cursor: pointer;
+   transition: all 0.3s ease;
+  }
+
+  #water-button, #honey-button, #soy-button {
+   margin-top: 5px;
+   border-radius: 10px;
+   background-color: rgb(72, 72, 167);
+   border: none;
+   color: white;
+   height: 25px;
+   box-shadow: 1px 2px 2px 0 black;
+   cursor: pointer;
+   transition: all 0.3s ease;
+  }
+
+  #flour-button:hover, #sugar-button:hover, #jelatin-button:hover {
+   background: rgba(134, 111, 248, 0.7);
+   transform: rotate(-1deg);
+  }
+
+  #water-button:hover, #honey-button:hover, #soy-button:hover {
+   background: rgb(39, 39, 94);
+   transform: rotate(-1deg);
+  }
+
+  #flour-button:active, #sugar-button:active, #jelatin-button:active, #water-button:active, #honey-button:active, #soy-button:active {
+   background-color: white;
+   color: black;
+  }
+
+  .flour-results, .sugar-results, .jelatin-results, .water-results, .honey-results, .soy-results {
+   opacity: 1;    /*Выставить 0 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!*/
+   display: flex;
+   flex-direction: column;
+  }
+
+  #tea-spoon-img, #spoon-img, #glass-img {
+   width: 40px;
+   height: 40px;
+   margin: 0;
+   padding: 0;
+   transition: scale 0.5s ease;
+  }
+
+  #tea-spoon-img:hover, #spoon-img:hover, #glass-img:hover {
+   scale: 1.1;
+  }
+
+
+
+
+
+  .form-menu {
+   display: flex;
+   flex-direction: row;
+   justify-content: center;
+   width: 100%;
+   gap: 10%;
+  }
+
+  .recipe, .available {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   position: relative;
+   top: -1400px;
+   width: 800px;
+   height: auto;
+   border: 1px solid rgb(145, 215, 252);
+   border-radius: 20px;
+   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   color: #2c0535;
+   opacity: 0;
+   visibility: hidden;
+  }
+
+  .ingredient-and-button {
+   display: flex;
+   flex-direction: column;
+  }
+
+  .recipe.active, .available.active {
+   visibility: visible;
+   opacity: 1;
+  }
+
+  #square-img, #circle-img {
+   width: 300px;
+   height: 250px;
+   transition: all 0.3s ease;
+   cursor: pointer;
+  }
+
+  #square-img:hover, #circle-img:hover {
+   scale: 1.2;
+   transform: rotate(-5deg);
+  }
+
+  #circle-img {
+   translate: -180px;
+  }
+
+  #square-img {
+   translate: 150px -100px;
+  }
+
+  .circle-form:checked + .circle-recipe-label #circle-img, .square-form:checked + .square-recipe-label #square-img,
+  .circle-form:checked + .circle-available-label #circle-img, .square-form:checked + .square-available-label #square-img {
+   transform: scale(1.25) rotate(-7deg);
+   filter: drop-shadow(0 2px 6px rgba(127, 221, 255, 0.701))
+  }
+
+  .not-checked-js .circle-form:not(:checked) + .circle-recipe-label #circle-img {
+   transform: scale(0.9) rotate(5deg);
+   filter: drop-shadow(0 2px 6px rgba(250, 132, 132, 0.7))
+  }
+
+  .circle-recipe-img.not-checked, .square-recipe-img.not-checked, .circle-available-img.not-checked, .square-available-img.not-checked {
+   transform: scale(0.9) rotate(5deg);
+   filter: drop-shadow(0 2px 6px rgba(250, 132, 132, 0.7))
+  }
+
+  .center-line {
+   width: 600px;
+   height: 3px;
+   border: none;
+   background-color: #2c0535;
+   position: absolute;
+   transform: rotate(-30deg);
+   translate: -150px -70px;
+  }
+
+  .circle-form, .square-form {
+   display: none;
+  }
+
+  .circle-recipe-form p, .circle-available-form p {
+   translate: -60px -10px;
+  }
+
+  .square-recipe-form p, .square-available-form p {
+   translate: 270px -80px;
+  }
+
+  .available-square-size, .recipe-square-size {
+   display: flex;
+   flex-direction: row;
+   gap: 40px;
+   margin: 20px;
+  }
+
+  .recipe-form-size, .available-form-size {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+  }
+
+  #recipe-circle-size-input, #available-circle-size-input, #recipe-length, #recipe-width, #available-length, #available-width {
+   width: 300px;
+   height: 60px;
+   padding-left: 5px;
+   border: none;
+   border-radius: 5px;
+   background: rgba(145, 215, 252, 0.7);
+   font-size: 30px;
+   text-align: center;
+   opacity: 1;
+   transform: translateY(-10px);
+   transition: all 0.3s ease;
+  }
+
+  #recipe-circle-size-input::placeholder, #available-circle-size-input::placeholder,
+  #recipe-length::placeholder, #recipe-width::placeholder, #available-length::placeholder, #available-width::placeholder {
+   color: #2c0535;
+   opacity: 0.7;
+  }
+
+  .available-circle-size, .available-square-size, .recipe-circle-size, .recipe-square-size {
+   display: none;
+   visibility: hidden;
+   opacity: 0;
+  }
+
+  .available-circle-size.active, .available-square-size.active, .recipe-circle-size.active, .recipe-square-size.active {
+   display: block;
+   opacity: 1;
+   visibility: visible;
+   transform: translateY(0px);
+  }
+
+  .ingredients-recipe {
+   display: flex;
+   flex-direction: row;
+  }
+
+  .ingredient-number {
+   display: flex;
+   flex-direction: column;
+   gap: 5px;
+  }
+
+  .ingredient {
+   display: flex;
+   flex-direction: row;
+   gap: 40px;
+  }
+
+  .ingredient input {
+   width: 300px;
+   height: auto;
+   padding-left: 5px;
+   border: none;
+   border-radius: 5px;
+   background: rgba(145, 215, 252, 0.7);
+   opacity: 0.7;
+   border: 0.5px solid #2c0535;
+   transition: all 0.3s ease;
+  }
+
+  .ingredient input:hover, .ingredient input:focus {
+   opacity: 1;
+  }
+
+  .add-more-button {
+   background: none;
+   border: none;
+   cursor: pointer;
+   color: #2c0535;
+   border-bottom: 0.5px solid #2c0535;
+   padding-bottom: 0;
+  }
+
+  .add-more-button:hover {
+   border-bottom: 2px solid #2c0535;
+  }
+
+  .add-more-button:active {
+   color: #ffffff;
+   border-bottom: 1px solid #ffffff;
+  }
+
+  #calculate-form-button {
+   width: 80px;
+   height: 300px;
+   font-size: 20px;
+   position: absolute;
+   writing-mode: vertical-lr;
+   text-orientation: upright;
+   translate: 0 750px;
+   border-radius: 40px;
+   background: #ba65cd;
+   cursor: pointer;
+   transition: all 0.3s ease;
+   visibility: hidden;
+   opacity: 0;
+   transform: translateY(-1800px);
+  }
+
+  #calculate-form-button.active {
+   visibility: visible;
+   opacity: 1;
+  }
+
+  #calculate-form-button:hover {
+   background: #dd44ff;
+  }
+
+  #calculate-form-button:active {
+   background: #ffffff;
+  }
+
+  .ready-ingredient {
+   display: flex;
+   flex-direction: row;
+   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   font-size: large;
+  }
+
+  .diameter-error, .square-error, .form-error {
+   display: flex;
+   position: absolute;
+   flex-direction: column;
+   text-align: center;
+   left: 800px;
+   top: 200px;
+   width: 300px;
+   height: 200px;
+   background: rgba(255, 108, 135, 0.701);
+   border: 1px solid red;
+   border-radius: 10px;
+   color: white;
+   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   box-shadow: 0 2px 2px 2px black;
+   visibility: hidden;
+   opacity: 0;
+   transition: all 0.3s ease;
+  }
+
+  .diameter-error.active, .square-error.active, .form-error.active {
+   visibility: visible;
+   opacity: 1;
+  }
+

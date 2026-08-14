@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="cake.css">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <h2 class="main-word">Make your dessert right</h2>
+        <div class="header-buttons" id="header-buttons">
+            <button type="button" id="reset-button">↻ Reset</button>
+        </div>
+    </header>
+    <main>
+        <div class="main-buttons" id="main-buttons">
+            <div class="grams-button" id="grams-button">
+                <h2>Calcuate grams without scales</h2>
+                <img src="./images/spoon.png" alt="Spoon" id="spoon">
+                <button type="button" id="spoon-button"></button>
+            </div>
+            <div class="forms-button" id="forms-button">
+                <h2>Ingredients for your form</h2>
+                <img src="./images/form.png" alt="Cake form" id="form">
+                <button type="button" id="form-button"></button>
+            </div>
+        </div>
+
+        <div class="choose-ingredients" id="choose-ingredients">
+            <div class="powder-ingredients" id="powder-ingredients">
+                <h2>Powder ingredients</h2>
+                <img src="./images/flour powder.png" alt="Powder ingredients" id="powder">
+                <button type="button" id="powder-ingredient"></button>
+            </div>
+            <div class="liquid-ingredients" id="liquid-ingredients">
+                <h2>Liquid ingredients</h2>
+                <img src="./images/liquid.png" alt="Liquid ingredients" id="liquid">
+                <button type="button" id="liquid-ingredient"></button>
+            </div>
+        </div>
+
+        
+        <div class="ingredients-grid">
+            <div class="powder-windows" id="powder-windows">
+                <div class="flour-window" id="flour-window">
+                    <div class="flour-error" id="flour-error">
+                        <p>Please enter a positive number!</p>
+                    </div>
+                    <h2>Flour</h2>
+                    <img src="./images/flour.png" alt="Packet of flour" id="flour-img">
+                    <p>*Also cocoa powder and powdered sugar</p>
+                    <form class="flour-grams" id="flour-grams">
+                        <input type="text" placeholder="Number of grams" id="flour-input">
+                        <button type="button" id="flour-button">Calculate</button>
+                    </form>
+                    <div class="flour-results" id="flour-results">
+                        <div class="flour-tea-spoon" id="flour-tea-spoon">
+                            <img src="./images/teaspoonresults.png" alt="Tea spoon" id="tea-spoon-img">
+                            <h3>Teaspoon</h3>
+                            <p id="flour-tea-spoon-number"></p>
+                        </div>
+                        <div class="flour-spoon" id="flour-spoon">
+                            <img src="./images/spoonresults.png" alt="Spoon" id="spoon-img">
+                            <h3>Spoon</h3>
+                            <p id="flour-spoon-number"></p>
+                        </div>
+                        <div class="flour-glass" id="flour-glass">
+                            <img src="./images/glassresults.png" alt="Glass" id="glass-img">
+                            <h3>Glass</h3>
+                            <p id="flour-glass-number"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="sugar-window" id="sugar-window">
+                    <div class="sugar-error" id="sugar-error">
+                        <p>Please enter a positive number!</p>
+                    </div>
+                    <h2>Sugar</h2>
+                    <img src="./images/sugar.png" alt="Sugar" id="sugar-img">
+                    <p>*Also small salt, citric acid, baking soda</p>
+                    <form class="sugar-grams" id="sugar-grams">
+                        <input type="text" placeholder="Number of grams" id="sugar-input">
+                        <button type="button" id="sugar-button">Calculate</button>
+                    </form>
+                    <div class="sugar-results" id="sugar-results">
+                        <div class="sugar-tea-spoon" id="sugar-tea-spoon">
+                            <img src="./images/teaspoonresults.png" alt="Tea spoon" id="tea-spoon-img">
+                            <h3>Teaspoon</h3>
+                            <p id="sugar-tea-spoon-number"></p>
+                        </div>
+                        <div class="sugar-spoon" id="sugar-spoon">
+                            <img src="./images/spoonresults.png" alt="Spoon" id="spoon-img">
+                            <h3>Spoon</h3>
+                            <p id="sugar-spoon-number"></p>
+                        </div>
+                        <div class="sugar-glass" id="sugar-glass">
+                            <img src="./images/glassresults.png" alt="Glass" id="glass-img">
+                            <h3>Glass</h3>
+                            <p id="sugar-glass-number"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="jelatin-window" id="jelatin-window">
+                    <div class="jelatin-error" id="jelatin-error">
+                        <p>Please enter a positive number!</p>
+                    </div>
+                    <h2>Jelatin</h2>
+                    <img src="./images/jelatin.png" alt="Jelatin powder" id="jelatin-img">
+                    <p>*Also agar, baking powder, dry yeast</p>
+                    <form class="jelatin-grams" id="jelatin-grams">
+                        <input type="text" placeholder="Number of grams" id="jelatin-input">
+                        <button type="button" id="jelatin-button">Calculate</button>
+                    </form>
+                    <div class="jelatin-results" id="results-grams">
+                        <div class="jelatin-tea-spoon" id="jelatin-tea-spoon">
+                            <img src="./images/teaspoonresults.png" alt="Tea spoon" id="tea-spoon-img">
+                            <h3>Teaspoon</h3>
+                            <p id="jelatin-tea-spoon-number"></p>
+                        </div>
+                        <div class="jelatin-spoon" id="jelatin-spoon">
+                            <img src="./images/spoonresults.png" alt="Spoon" id="spoon-img">
+                            <h3>Spoon</h3>
+                            <p id="jelatin-spoon-number"></p>
+                        </div>
+                        <div class="jelatin-glass" id="jelatin-glass">
+                            <img src="./images/glassresults.png" alt="Glass" id="glass-img">
+                            <h3>Glass</h3>
+                            <p id="jelatin-glass-number"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+
+            <div class="liquid-ingredients-list" id="liquid-ingredients-list">
+                <div class="water-window" id="water-window">
+                    <div class="water-error" id="water-error">
+                        <p>Please enter a positive number!</p>
+                    </div>
+                    <h2>Water/Milk</h2>
+                    <img src="./images/milk.png" alt="Packet of milk" id="milk-img">
+                    <p>*All with density like water</p>
+                    <form class="water-ml" id="water-ml">
+                        <input type="text" placeholder="Number of ml" id="water-input">
+                        <button type="button" id="water-button">Calculate</button>
+                    </form>
+                    <div class="water-results" id="water-results">
+                        <div class="water-tea-spoon" id="water-tea-spoon">
+                            <img src="./images/teaspoonresults.png" alt="Tea spoon" id="tea-spoon-img">
+                            <h3>Teaspoon</h3>
+                            <p id="water-tea-spoon-number"></p>
+                        </div>
+                        <div class="water-spoon" id="water-spoon">
+                            <img src="./images/spoonresults.png" alt="Spoon" id="spoon-img">
+                            <h3>Spoon</h3>
+                            <p id="water-spoon-number"></p>
+                        </div>
+                        <div class="water-glass" id="water-glass">
+                            <img src="./images/glassresults.png" alt="Glass" id="glass-img">
+                            <h3>Glass</h3>
+                            <p id="water-glass-number"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="honey-window" id="honey-window">
+                    <div class="honey-error" id="honey-error">
+                        <p>Please enter a positive number!</p>
+                    </div>
+                    <h2>Honey</h2>
+                    <img src="./images/honey.png" alt="Bottle of honey" id="honey-img">
+                    <p>*Also, condensed milk</p>
+                    <form class="honey-grams" id="honey-grams">
+                        <input type="text" placeholder="Number of grams" id="honey-input">
+                        <button type="button" id="honey-button">Calculate</button>
+                    </form>
+                    <div class="honey-results" id="honey-results">
+                        <div class="honey-tea-spoon" id="honey-tea-spoon">
+                            <img src="./images/teaspoonresults.png" alt="Tea spoon" id="tea-spoon-img">
+                            <h3>Teaspoon</h3>
+                            <p id="honey-tea-spoon-number"></p>
+                        </div>
+                        <div class="honey-spoon" id="honey-spoon">
+                            <img src="./images/spoonresults.png" alt="Spoon" id="spoon-img">
+                            <h3>Spoon</h3>
+                            <p id="honey-spoon-number"></p>
+                        </div>
+                        <div class="honey-glass" id="honey-glass">
+                            <img src="./images/glassresults.png" alt="Glass" id="glass-img">
+                            <h3>Glass</h3>
+                            <p id="honey-glass-number"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="soy-window" id="soy-window">
+                    <div class="soy-error" id="soy-error">
+                        <p>Please enter a positive number!</p>
+                    </div>
+                    <h2>Soy sauce</h2>
+                    <img src="./images/soy.png" alt="bottle of soy sauce" id="soy-img">
+                    <p>*Also, tomato paste</p>
+                    <form class="soy-grams" id="soy-grams">
+                        <input type="text" placeholder="Number of grams" id="soy-input">
+                        <button type="button" id="soy-button">Calcuate</button>
+                    </form>
+                    <div class="soy-results" id="soy-results">
+                        <div class="soy-tea-spoon" id="soy-tea-spoon">
+                            <img src="./images/teaspoonresults.png" alt="Teaspoon" id="tea-spoon-img">
+                            <h3>Teaspoon</h3>
+                            <p id="soy-tea-spoon-number"></p>
+                        </div>
+                        <div class="soy-spoon" id="soy-spoon">
+                            <img src="./images/spoonresults.png" alt="Spoon" id="spoon-img">
+                            <h3>Spoon</h3>
+                            <p id="soy-spoon-number"></p>
+                        </div>
+                        <div class="soy-glass" id="soy-glass">
+                            <img src="./images/glassresults.png" alt="Glass" id="glass-img">
+                            <h3>Glass</h3>
+                            <p id="soy-glass-number"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="form-menu" id="form-menu">
+            <div class='recipe' id='recipe'>
+                <h3>Form in a recipe</h3>
+                <div class="choose-form-recipe" id="choose-form-recipe">
+                    <div class="circle-recipe-form" id="circle-recipe-form">
+                        <input type="radio" id="circle-recipe" class="circle-form" name="recipe-form">
+                        <label for="circle-recipe" class="circle-recipe-label">
+                            <img src="./images/circleform.png" alt="Circle form" id="circle-img" class="circle-recipe-img">
+                            <p>Circle</p>
+                        </label>
+                    </div>
+                    <div class="center-line" id="center-line"></div>
+                    <div class="square-recipe-form" id="square-recipe-form">
+                        <input type="radio" id="square-recipe" class="square-form" name="recipe-form">
+                        <label for="square-recipe" class="square-recipe-label">
+                            <img src="./images/squareform.png" alt="Square form" id="square-img" class="square-recipe-img">
+                            <p>Square</p>
+                        </label>
+                    </div>
+                </div>
+                <div class="recipe-form-size" id="recipe-form-size">
+                    <div class="recipe-circle-size" id="recipe-circle-size">
+                        <p>Diameter of recipe form</p>
+                        <input type="number" placeholder="Centimeters" id="recipe-circle-size-input">
+                    </div>
+                    <div class="recipe-square-size" id="recipe-square-size">
+                        <div class="length-square-size">
+                            <p>Length</p>
+                            <input type="number" placeholder="Centimeters" id="recipe-length">
+                        </div>
+                        <div class="width-square-size">
+                            <p>Width</p>
+                            <input type="number" placeholder="Centimeters" id="recipe-width">
+                        </div>
+                    </div>
+                </div>
+                <div class="ingredients-recipe" id="ingredients-recipe">
+                    <div class="ingredient-and-button">
+                        <div class="ingredient-number" id="ingredient-number">
+                            <div class="ingredient" id="ingredient">
+                                <input type="text" placeholder="Ingredient" id="ingredient-1">
+                                <input type="number" placeholder="grams/ml" id="ingredient-grams-1">
+                            </div>
+                            <div class="ingredient" id="ingredient">
+                                <input type="text" placeholder="Ingredient" id="ingredient-2">
+                                <input type="number" placeholder="grams/ml" id="ingredient-grams-2">
+                            </div>
+                            <div class="ingredient" id="ingredient">
+                                <input type="text" placeholder="Ingredient" id="ingredient-3">
+                                <input type="number" placeholder="grams/ml" id="ingredient-grams-3">
+                            </div>
+                            <div class="ingredient" id="ingredient">
+                                <input type="text" placeholder="Ingredient" id="ingredient-4">
+                                <input type="number" placeholder="grams/ml" id="ingredient-grams-4">
+                            </div>
+                        </div>
+                        <div class="add-more" id="add-more">
+                            <button type="button" class="add-more-button" id="add-more-button">Add more...</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button type="button" id="calculate-form-button">Calcuate</button>
+            <div class="available" id="available">
+                <h3>Your form</h3>
+                <div class="choose-form-available" id="choose-form-available">
+                    <div class="circle-available-form" id="circle-available-form">
+                        <input type="radio" id="circle-available" class="circle-form" name="available-form">
+                        <label for="circle-available" class="circle-available-label">
+                            <img src="./images/circleform.png" alt="Circle form" id="circle-img" class="circle-available-img">
+                            <p>Circle</p>
+                        </label>
+                    </div>
+                    <div class="center-line" id="center-line"></div>
+                    <div class="square-available-form" id="square-available-form">
+                        <input type="radio" id="square-available" class="square-form" name="available-form">
+                        <label for="square-available" class="square-available-label">
+                            <img src="./images/squareform.png" alt="Square form" id="square-img" class="square-available-img">
+                            <p>Square</p>
+                        </label>
+                    </div>
+                </div>
+                <div class="available-form-size" id="available-form-size">
+                    <div class="available-circle-size" id="available-circle-size">
+                        <p>Diameter of recipe form</p>
+                        <input type="number" placeholder="Centimeters" id="available-circle-size-input">
+                    </div>
+                    <div class="available-square-size" id="available-square-size">
+                        <div class="length-square-size">
+                            <p>Length</p>
+                            <input type="number" placeholder="Centimeters" id="available-length">
+                        </div>
+                        <div class="width-square-size">
+                            <p>Width</p>
+                            <input type="number" placeholder="Centimeters" id="available-width">
+                        </div>
+                    </div>
+                </div>
+                <div class="ingredient-ready-column" id="ingredient-ready-column">
+                </div>
+            </div>
+        </div>
+        <div class="error-windows" id="error-windows">
+            <div class="diameter-error" id="diameter-error">
+                <h2>Please enter a valid number in diameter!</h2>
+                <p>The number must be greater than 0.</p>
+            </div>
+            <div class="square-error" id="square-error">
+                <h2>Please enter a valid number in width and length!</h2>
+                <p>The number must be greater than 0.</p>
+            </div>
+            <div class="form-error" id="form-error">
+                <h2>Please choose your form and form in a recipe!</h2>
+            </div>
+        </div>
+    </main>
+
+
+    <script src="cake.js"></script>
+</body>
+</html>
